@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 Encoder/Decoder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Base64 Encoder / Decoder</h1>
+      <p class="subtitle">Real-time encoding and decoding</p>
+    </header>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Mode:</label>
+        <div class="mode-selector">
+          <label class="mode-option">
+            <input type="radio" name="mode" value="encode" checked>
+            <span>Encode</span>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="mode" value="decode">
+            <span>Decode</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>
+          Encoding:
+          <select id="charset">
+            <option value="utf-8">UTF-8</option>
+            <option value="ascii">ASCII</option>
+            <option value="iso-8859-1">ISO-8859-1</option>
+            <option value="utf-16">UTF-16</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <div class="textarea-wrapper">
+        <textarea
+          id="input"
+          placeholder="Type or paste text here..."
+          spellcheck="false"
+        ></textarea>
+        <div class="textarea-footer">
+          <span class="char-count" id="inputCount">0 characters</span>
+          <button class="btn btn-secondary" id="clearBtn" title="Clear all">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="output-section">
+      <div class="textarea-wrapper">
+        <textarea
+          id="output"
+          placeholder="Result will appear here..."
+          readonly
+          spellcheck="false"
+        ></textarea>
+        <div class="textarea-footer">
+          <span class="char-count" id="outputCount">0 characters</span>
+          <button class="btn btn-primary" id="copyBtn" title="Copy to clipboard">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
